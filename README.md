@@ -18,10 +18,10 @@ The CLI runs locally. Account data and platform operations remain on OpenAlpha's
 
 ### Claude Code
 
-Send this instruction to Claude Code. The installer pins a published release tag and verifies the skill files before installing them:
+Send this instruction to Claude Code. The installer pins a published release tag instead of following mutable `main`:
 
 ```text
-Run "curl -fsSL https://raw.githubusercontent.com/HaoTang9878/openalpha-skills/v1.4.0/scripts/claudecode-openalpha-skill-setup.sh | bash" to install the OpenAlpha skill. Follow the instructions it prints at the end.
+Run "curl -fsSL https://raw.githubusercontent.com/HaoTang9878/openalpha-skills/v1.5.0/scripts/claudecode-openalpha-skill-setup.sh | bash" to install the OpenAlpha skill. Follow the instructions it prints at the end.
 ```
 
 ### Other agents
