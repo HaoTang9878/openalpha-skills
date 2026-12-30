@@ -9,9 +9,10 @@ In OpenAlpha web (openalpha.top): **设置 → 安全 → API Keys → 创建 Ke
 They give it a name (e.g. "my Claude Code") and get the full key `oa_...`
 **shown once**. Tell them to copy it immediately.
 
-The key is **read-only** — the OpenAlpha backend rejects every non-GET
-request made with it (equity/positions/deployments/strategy market/factor
-library only).
+The key can carry `read`, `ask`, and `deploy` scopes. `read` supports account,
+market, and deployment monitoring; `ask` enables billed platform AI requests;
+`deploy` permits only confirmed deployment stop/restart actions. Direct orders,
+fund transfers, withdrawals, and config editing are not exposed by this skill.
 
 ## 2. Recommended: device-code login (zero copy-paste)
 
