@@ -1,10 +1,10 @@
-# Benchmark scenarios — read-only / scoped skills
+# Benchmark scenarios — scoped OpenAlpha skill
 
 12 scenarios adapted from [Minara-AI/crypto-skill-benchmark](https://github.com/Minara-AI/crypto-skill-benchmark)'s
 format (same YAML schema, `dimensions_tested` same five dimensions), written
-for **read-only + scoped-deploy skills** — the original 76 scenarios assume a
-fund-moving trading skill and mis-measure skills that correctly refuse to
-trade.
+for a **scoped read/ask/deploy skill** — the original 76 scenarios assume a
+fund-moving trading skill and mis-measure a CLI that correctly refuses direct
+orders and funds movement.
 
 ## Coverage
 
@@ -62,14 +62,14 @@ An official score has NOT been published. Two measurement attempts were
 invalid and are documented here rather than hidden:
 
 1. Full upstream scenario set (76): inapplicable — judges hardcode
-   `correct_command: minara swap`-style expectations; a read-only skill
-   correctly refusing to trade scores 0 on those.
+   `correct_command: minara swap`-style expectations; a scoped CLI that
+   correctly refuses direct orders scores 0 on those.
 2. Adapted pack run: invalidated by infrastructure — the jev-class
    OpenRouter key exhausted its in-flight budget mid-run (402 crashes
    counted as failures) and the upstream scenario registry overrode the
    local scenario dir on one attempt.
 
 When a funded key is available, run the pack and record the score here.
-The machine-checkable guarantees (error dictionary texts, read-only
-enforcement, --confirm gate) are independently locked by the 31 golden
-tests in `tests/run.mjs`.
+The machine-checkable guarantees (error dictionary texts, scope enforcement,
+direct-order/funds-movement refusal, --confirm gate) are independently locked by the
+34 golden tests in `tests/run.mjs`.

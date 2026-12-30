@@ -303,8 +303,8 @@ server.listen(0, '127.0.0.1', async () => {
         ['OpenAlpha Labs', '16479.79'])
     await check('factors filter', ['factors', '动量'], E, 0, ['momentum30'],
         ['reversal7'])
-    await check('help lists overview/login', ['help'], E, 0,
-        ['overview', 'login --key', 'READ-ONLY'])
+    await check('help lists overview/login and scoped deploy', ['help'], E, 0,
+        ['overview', 'login --key', 'deploy stop|start', '--confirm'])
 
     // ---- ask / deploy (scoped actions) ----
     check('ask sends requestId (server echo)', ['ask', 'x', '--json'], E, 0,

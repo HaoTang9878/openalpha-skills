@@ -6,15 +6,16 @@ homepage: https://openalpha.top
 metadata: { "version": "1.4.0" }
 ---
 
-# OpenAlpha — your agent's read-only window into a quant strategy platform
+# OpenAlpha — scoped access to a quant strategy platform
 
 <!-- Safety: this file is documentation only. No executable code. -->
 
-OpenAlpha (openalpha.top) runs crypto cross-sectional quant strategies. Users
-connect their own OKX/Binance accounts, deploy official or custom strategies,
-and the platform's executor rebalances on their exchanges. This skill gives an
-AI agent **read-only monitoring access**: equity, positions, deployments, the
-strategy market and the factor library.
+OpenAlpha (openalpha.top) runs quant strategies. Users connect their own
+exchange accounts and the platform's executor rebalances deployments. This
+skill offers three server-enforced scopes: read-only account/market/deployment
+monitoring, billed platform AI Q&A, and a narrow confirmed deployment
+start/stop action. It exposes no direct order-placement, funds-transfer, or
+configuration-edit command.
 
 ## Scopes: the key's powers are fixed at creation, server-side
 
@@ -31,14 +32,15 @@ The backend rejects any non-GET request outside the key's scope allowlist.
 **No key can place orders, move funds, or edit configuration** — those live
 in the web UI with its own confirmation system.
 
-## READ-ONLY is enforced by the server, not by politeness
+## Narrow write boundary: deployment control only
 
-The API key this skill uses (`oa_...`) is rejected by the backend for **every
-non-GET request**. Orders, transfers, withdrawals, deployment start/stop and
-config changes are impossible with it. Scoped/tiered write access is on the
-roadmap; until then, point users to the OpenAlpha web UI for any action.
-Never simulate or fabricate a confirmation, and never claim an action was
-performed.
+The server enforces the key's scope allowlist. `read` covers GET monitoring,
+`ask` covers the billed platform AI endpoint, and `deploy` permits only the
+supported deployment stop/restart operations. The CLI does not expose direct
+order placement, funds movement, or configuration editing. Starting or
+restarting a deployment can still affect a live strategy, so use the mandatory
+new-message confirmation protocol below and pass `--confirm` only after the
+user explicitly approves.
 
 ## Post-install setup
 

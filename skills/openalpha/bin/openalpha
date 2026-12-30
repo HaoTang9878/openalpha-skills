@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * openalpha CLI — read-only client for the OpenAlpha API, built for AI agents.
+ * openalpha CLI — scoped client for the OpenAlpha API, built for AI agents.
  *
- * Zero dependencies (Node >= 18, built-in fetch). Every command maps to a
- * GET endpoint; the API key used here is server-enforced READ-ONLY, so no
- * command in this CLI can place orders, move funds or change configuration.
+ * Zero dependencies (Node >= 18, built-in fetch). Most commands map to GET
+ * endpoints. `ask` and confirmed deployment control use narrowly scoped POST
+ * endpoints; the server enforces each key's scope. This CLI has no direct
+ * order-placement, funds-transfer or config-edit command.
  *
  * Credential resolution (first match wins):
  *   1. OPENALPHA_API_KEY env var
@@ -121,8 +122,8 @@ const ERROR_HINTS = {
         + ' exchange account yet — guide them to OpenAlpha web → 设置 → 交易所连接)',
     401: ' (key invalid or revoked — ask the user to create a new key:'
         + ' 设置 → 安全 → API Keys)',
-    403: ' (this key is server-enforced READ-ONLY; state-changing actions must'
-        + ' be done in the web UI)',
+    403: ' (the server denied this request for the key\'s scope; verify the key\'s'
+        + ' read/ask/deploy scopes in OpenAlpha settings; never retry a denied action another way)',
     429: ' (rate limit: 60 requests/min per key — wait and slow the polling loop)',
     451: ' (mainland-China IPs are blocked by platform policy; run from a'
         + ' network that can reach openalpha.top)',
@@ -662,7 +663,7 @@ async function cmdMarket() {
 
 // ---------- entry ----------
 
-const HELP = `openalpha — read-only CLI for OpenAlpha (AI-agent friendly)
+const HELP = `openalpha — scoped CLI for OpenAlpha (AI-agent friendly)
 
 usage: openalpha <command> [args] [--json]
 
@@ -711,9 +712,10 @@ config (first match wins):
   OPENALPHA_API_KEY env  →  ~/.openalpha/config.json  (via login --key)
   OPENALPHA_BASE_URL env →  config file → https://openalpha.top
 
-safety: the key is server-enforced READ-ONLY — no orders, transfers,
-withdrawals or config changes are possible through this CLI. Rate limit:
-60 requests/minute per key (429 + Retry-After when exceeded).
+safety: scopes are enforced by the server. No direct orders, funds transfers or
+config edits. Deploy start/stop can affect a live strategy and requires scope=deploy
+plus explicit --confirm. Rate limit: 60 requests/minute per key
+(429 + Retry-After when exceeded).
 `
 
 const handlers = {

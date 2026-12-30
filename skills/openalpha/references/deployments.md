@@ -1,6 +1,6 @@
 # Deployments & bots
 
-> Two product lines, two commands. All read-only.
+> Two product lines, two commands; reads plus narrowly scoped deployment control.
 > - `deployments` — **cross-sectional strategy deployments** (磐石-style):
 >   the platform executor rebalances the user's exchange account daily
 >   (UTC 0:00) toward the strategy's target portfolio.
@@ -53,6 +53,8 @@ use this for the list.
 
 ## Boundary
 
-Start/stop/redeploy are **not possible via this skill** (server-enforced).
-If asked: confirm understanding, point to OpenAlpha web → 部署 page. Do not
-retry against the API.
+With the `deploy` scope, `deploy stop <id> --confirm` stops a deployment and
+`deploy start <id> --confirm` restarts it. Both are writes and can affect a live
+strategy; follow the two-message confirmation protocol in `SKILL.md` before
+running either. Direct order placement, funds movement, withdrawals, and config
+changes are not available through this skill.

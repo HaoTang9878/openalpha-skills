@@ -56,4 +56,6 @@ intervals. Tell the user the key limit is 60 requests/min.
 1. `openalpha overview` → check anomalies + `!` flags
 2. If flagged: `openalpha deployment <id> --json` → summarize status,
    curve last point date, `logTail`
-3. Suggest web UI for any fix action (read-only boundary)
+3. Suggest the web UI for direct orders, fund movement or config edits. Deployment
+   stop/restart is available only with `deploy` scope and the two-message
+   confirmation protocol.
